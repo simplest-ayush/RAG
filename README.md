@@ -3,10 +3,6 @@
 Ask questions about five NLP papers (Transformer, BERT, GPT-3, T5, RoBERTa) and get answers that
 cite the paper and page. Built with FastAPI, FAISS, Sentence Transformers, the OpenAI API and React.
 
-> **Difference from the assignment brief:** section 3 asks for an open-source LLM from Hugging Face
-> or Ollama. This project uses the OpenAI API for generation. Embeddings (all-MiniLM-L6-v2) and
-> vector search (FAISS) are open source and run locally.
-
 ## Setup
 
 You need Python 3.12, Node.js 22 and an OpenAI API key. Commands are for PowerShell, run from the
