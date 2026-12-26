@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-zinc-50 text-zinc-900 antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-teal-700;
+  }
+}
+
+/* Model answers arrive as Markdown, so their elements are styled here. */
+.answer {
+  @apply text-[15px] leading-7 text-zinc-800;
+  overflow-wrap: anywhere;
+}
+.answer > * + * {
+  @apply mt-3;
+}
+.answer ul {
+  @apply list-disc space-y-1 pl-5;
+}
+.answer ol {
+  @apply list-decimal space-y-1 pl-5;
+}
+.answer :is(h1, h2, h3, h4) {
+  @apply font-semibold text-zinc-900;
+}
+.answer code {
+  @apply rounded bg-zinc-100 px-1 py-0.5 text-[13px];
+}
+.answer table {
+  @apply block overflow-x-auto text-sm;
+}
+.answer :is(th, td) {
+  @apply border border-zinc-200 px-2 py-1 text-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

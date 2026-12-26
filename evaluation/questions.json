@@ -1,0 +1,92 @@
+[
+  {
+    "id": "Q1", "conversation": "A", "type": "factual",
+    "question": "How many layers does the encoder of the original Transformer have, and how many attention heads does it use?",
+    "reference": "The encoder is a stack of N = 6 identical layers, and the model uses h = 8 parallel attention heads.",
+    "expected_documents": ["1706.03762"],
+    "evidence": [["N\\s*=\\s*6"], ["h\\s*=\\s*8"]],
+    "key_facts": [["\\b(6|six)\\b"], ["\\b(8|eight)\\b"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q2", "conversation": "A", "type": "conversational memory",
+    "question": "What dimension does each of those heads work with, and why does that keep the total cost manageable?",
+    "reference": "Each head uses dk = dv = dmodel/h = 64. Because of the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.",
+    "expected_documents": ["1706.03762"],
+    "evidence": [["/h = 64", "dmodel/h"], ["similar to that of single-head attention"]],
+    "key_facts": [["\\b64\\b"], ["single[- ]head"]],
+    "requires_memory": true, "answerable": true
+  },
+  {
+    "id": "Q3", "conversation": "B", "type": "factual",
+    "question": "Which two unsupervised tasks is BERT pre-trained on, and what does each one involve?",
+    "reference": "BERT is pre-trained with a masked language model (MLM), which masks 15% of input tokens and predicts them, and next sentence prediction (NSP), which predicts whether sentence B actually follows sentence A.",
+    "expected_documents": ["1810.04805"],
+    "evidence": [["Masked LM", "masked LM", "MLM"], ["Next Sentence Prediction", "next sentence prediction", "NSP"], ["15%"]],
+    "key_facts": [["mask"], ["next[- ]sentence", "\\bNSP\\b"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q4", "conversation": "B", "type": "conversational memory, cross-document",
+    "question": "Which of those two tasks did RoBERTa drop, and what happened to performance?",
+    "reference": "RoBERTa removed the next sentence prediction (NSP) objective. Removing NSP matched or slightly improved downstream task performance.",
+    "expected_documents": ["1907.11692"],
+    "evidence": [["(?i)removing (the )?NSP", "(?i)without NSP", "(?i)next sentence prediction"], ["(?i)slightly improves", "(?i)matches or"]],
+    "key_facts": [["next[- ]sentence", "\\bNSP\\b"], ["improv", "match", "better"]],
+    "requires_memory": true, "answerable": true
+  },
+  {
+    "id": "Q5", "conversation": "C", "type": "retrieval accuracy",
+    "question": "What is the C4 dataset, what source was it built from, and roughly how large is it?",
+    "reference": "C4, the Colossal Clean Crawled Corpus, was created for the T5 paper by heuristically cleaning web text from Common Crawl (April 2019). It is about 750 GB.",
+    "expected_documents": ["1910.10683"],
+    "evidence": [["Colossal Clean Crawled Corpus"], ["Common Crawl"], ["750\\s*GB", "745\\s*GB"]],
+    "key_facts": [["Colossal Clean Crawled Corpus"], ["Common Crawl"], ["7[45][05]\\s*GB"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q6", "conversation": "D", "type": "factual",
+    "question": "What BLEU score did the Transformer reach on the WMT 2014 English-to-German translation task?",
+    "reference": "The Transformer (big) model achieved a BLEU score of 28.4 on WMT 2014 English-to-German translation, more than 2 BLEU above the previous best results.",
+    "expected_documents": ["1706.03762"],
+    "evidence": [["28\\.4"]],
+    "key_facts": [["28\\.4"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q7", "conversation": "E", "type": "comparative, cross-document",
+    "question": "Compare the model architectures of BERT and T5. Which parts of the Transformer does each one use?",
+    "reference": "BERT is an encoder-only model based on a bidirectional Transformer encoder. T5 uses an encoder-decoder Transformer that closely follows the original architecture.",
+    "expected_documents": ["1810.04805", "1910.10683"],
+    "evidence": [["(?i)encoder-decoder"], ["(?i)encoder-only", "(?i)bidirectional Transformer", "(?i)Transformer encoder"]],
+    "key_facts": [["encoder[- ]only", "bidirectional", "only the encoder", "Transformer encoder"], ["encoder[-– ]decoder", "encoder and (a )?decoder"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q8", "conversation": "F", "type": "conceptual",
+    "question": "Why does scaled dot-product attention divide the dot products by the square root of the key dimension?",
+    "reference": "For large values of dk the dot products grow large in magnitude, pushing the softmax into regions with extremely small gradients. Scaling by 1/sqrt(dk) counteracts this effect.",
+    "expected_documents": ["1706.03762"],
+    "evidence": [["(?i)extremely small gradients"], ["(?i)grow large in magnitude"]],
+    "key_facts": [["softmax"], ["small gradient", "vanish", "gradients? (that are |are |become )?(extremely |very )?small"], ["large"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q9", "conversation": "G", "type": "conceptual, cross-document",
+    "question": "How does the few-shot setting used with GPT-3 differ from the fine-tuning approach used by BERT?",
+    "reference": "In the few-shot setting GPT-3 receives a few task demonstrations as conditioning at inference time and no weights are updated. BERT is adapted by fine-tuning: its pre-trained parameters are updated on labelled data for each task, with a small task-specific output layer added.",
+    "expected_documents": ["2005.14165", "1810.04805"],
+    "evidence": [["(?i)no weight updates", "(?i)no weights? (are|is) updated", "(?i)no gradient updates", "(?i)without gradient"], ["(?i)fine-?tun"]],
+    "key_facts": [["(no|without)( any)? (weight|gradient|parameter)", "not (updat|chang|fine)", "weights (are|is) not", "no updates"], ["demonstration", "examples"], ["fine-?tun"]],
+    "requires_memory": false, "answerable": true
+  },
+  {
+    "id": "Q10", "conversation": "H", "type": "unsupported",
+    "question": "How does LoRA reduce the number of trainable parameters when adapting a large language model?",
+    "reference": "The five papers do not discuss LoRA, so the assistant should say that the answer is not in the documents.",
+    "expected_documents": [],
+    "evidence": [],
+    "key_facts": [],
+    "requires_memory": false, "answerable": false
+  }
+]

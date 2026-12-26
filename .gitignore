@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+# Reproducible artefacts and local state
+data/raw/*
+data/processed/*
+data/vector_store/*
+data/app.db*
+!data/**/.gitkeep

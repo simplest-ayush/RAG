@@ -1,0 +1,21 @@
+# Ports are published on this computer only: the API has no user authentication.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env
+    ports: ["127.0.0.1:8000:8000"]
+    volumes:
+      - app-data:/app/data
+      - evaluation-results:/app/evaluation/results
+  frontend:
+    build: ./frontend
+    ports: ["127.0.0.1:5180:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  app-data:
+  evaluation-results:

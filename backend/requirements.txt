@@ -1,0 +1,23 @@
+# Exact versions used for development and testing (Python 3.12).
+# API
+fastapi==0.168.5
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+# Documents
+pymupdf==2.3
+# Embeddings and vector search
+torch==2.16.0
+sentence-transformers==6.3.0
+faiss-cpu==1.16.1
+numpy==2.5.5
+# LLM (httpx2 is its HTTP library, imported by the tests)
+openai==3.76.1
+httpx2==2.18.2
+# Evaluation
+ragas==0.4.4
+# Report
+reportlab==5.2.0
+# Tests
+pytest==9.2.0

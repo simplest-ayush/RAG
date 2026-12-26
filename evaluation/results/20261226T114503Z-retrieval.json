@@ -1,0 +1,952 @@
+{
+  "run_id": "20261226T114503Z-retrieval",
+  "mode": "retrieval",
+  "status": "completed",
+  "started_at": "2026-12-26T11:45:03.885630+00:00",
+  "finished_at": "2026-12-26T11:45:23.698321+00:00",
+  "config": {
+    "chunk_size": 800,
+    "chunk_overlap": 150,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "top_k": 6,
+    "min_score": 0.3,
+    "llm_model": null
+  },
+  "aggregate": {
+    "document_recall": 1.0,
+    "document_precision": 0.7778,
+    "evidence_recall": 0.8333,
+    "reciprocal_rank": 0.7407,
+    "answer_correctness": null,
+    "contextual_awareness": null,
+    "citation_presence": null,
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "context_precision": null,
+    "context_recall": null,
+    "response_quality": null,
+    "overall": 0.858
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "type": "factual",
+      "conversation": "A",
+      "question": "How many layers does the encoder of the original Transformer have, and how many attention heads does it use?",
+      "reference": "The encoder is a stack of N = 6 identical layers, and the model uses h = 8 parallel attention heads.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "1706.03762"
+      ],
+      "search_query": "How many layers does the encoder of the original Transformer have, and how many attention heads does it use?",
+      "best_score": 0.6975,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.6975,
+          "chunk_id": "ff5c6311c1666489e4e7",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 3,
+          "chunk_text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.\n\n3.1 Encoder and Decoder Stacks\n\nEncoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself."
+        },
+        {
+          "rank": 2,
+          "score": 0.678,
+          "chunk_id": "5485d6906fa1628187d3",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 5,
+          "chunk_text": "and W O ∈Rhdv×dmodel.\n\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.\n\n3.2.3 Applications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9]."
+        },
+        {
+          "rank": 3,
+          "score": 0.6438,
+          "chunk_id": "cd242b0ca51091b33292",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 3,
+          "chunk_text": "That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.\n\nDecoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions."
+        },
+        {
+          "rank": 4,
+          "score": 0.642,
+          "chunk_id": "6044a900ba25e2cee18f",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "There is mini-\n\nmal difference between the pre-trained architecture and the final downstream architecture.\n\nModel Architecture BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017) and released in the tensor2tensor library.1 Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to Vaswani et al. (2017) as well as excellent guides such as “The Annotated Transformer.”2\n\nIn this work, we denote the number of layers (i.e., Transformer blocks) as L, the hidden size as H, and the number of self-attention heads as A.3"
+        },
+        {
+          "rank": 5,
+          "score": 0.639,
+          "chunk_id": "4e18e6896bdeea195b4f",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 17,
+          "chunk_text": "Figure 4: Schematics of the Transformer architecture variants we consider. In this diagram,\n\nblocks represent elements of a sequence and lines represent attention visibility. Different colored groups of blocks indicate different Transformer layer stacks. Dark grey lines correspond to fully-visible masking and light grey lines correspond to causal masking. We use “.” to denote a special end-of-sequence token that represents the end of a prediction. The input and output sequences are represented as x and y respectively. Left: A standard encoder-decoder architecture uses fully-visible masking in the encoder and the encoder-decoder attention, with causal masking in the decoder."
+        },
+        {
+          "rank": 6,
+          "score": 0.6329,
+          "chunk_id": "173dc71fa4c0ece5629b",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 15,
+          "chunk_text": "Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks."
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 0.6667,
+        "evidence_recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 1.0
+      }
+    },
+    {
+      "id": "Q2",
+      "type": "conversational memory",
+      "conversation": "A",
+      "question": "What dimension does each of those heads work with, and why does that keep the total cost manageable?",
+      "reference": "Each head uses dk = dv = dmodel/h = 64. Because of the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.",
+      "answerable": true,
+      "requires_memory": true,
+      "expected_documents": [
+        "1706.03762"
+      ],
+      "search_query": "How many layers does the encoder of the original Transformer have, and how many attention heads does it use? What dimension does each of those heads work with, and why does that keep the total cost manageable?",
+      "best_score": 0.6893,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.6893,
+          "chunk_id": "5485d6906fa1628187d3",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 5,
+          "chunk_text": "and W O ∈Rhdv×dmodel.\n\nIn this work we employ h = 8 parallel attention layers, or heads. For each of these we use dk = dv = dmodel/h = 64. Due to the reduced dimension of each head, the total computational cost is similar to that of single-head attention with full dimensionality.\n\n3.2.3 Applications of Attention in our Model\n\nThe Transformer uses multi-head attention in three different ways:\n\n• In \"encoder-decoder attention\" layers, the queries come from the previous decoder layer, and the memory keys and values come from the output of the encoder. This allows every position in the decoder to attend over all positions in the input sequence. This mimics the typical encoder-decoder attention mechanisms in sequence-to-sequence models such as [38, 2, 9]."
+        },
+        {
+          "rank": 2,
+          "score": 0.6667,
+          "chunk_id": "ff5c6311c1666489e4e7",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 3,
+          "chunk_text": "Figure 1: The Transformer - model architecture.\n\nThe Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.\n\n3.1 Encoder and Decoder Stacks\n\nEncoder: The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network. We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1]. That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself."
+        },
+        {
+          "rank": 3,
+          "score": 0.636,
+          "chunk_id": "6044a900ba25e2cee18f",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "There is mini-\n\nmal difference between the pre-trained architecture and the final downstream architecture.\n\nModel Architecture BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017) and released in the tensor2tensor library.1 Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to Vaswani et al. (2017) as well as excellent guides such as “The Annotated Transformer.”2\n\nIn this work, we denote the number of layers (i.e., Transformer blocks) as L, the hidden size as H, and the number of self-attention heads as A.3"
+        },
+        {
+          "rank": 4,
+          "score": 0.6307,
+          "chunk_id": "e38ad04a020415a19481",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 6,
+          "chunk_text": "Table 1: Maximum path lengths, per-layer complexity and minimum number of sequential operations for different layer types. n is the sequence length, d is the representation dimension, k is the kernel size of convolutions and r the size of the neighborhood in restricted self-attention.\n\nLayer Type | Complexity per Layer | Sequential | Maximum Path Length | Operations | Self-Attention | O(n2 · d) | O(1) | O(1) | Recurrent | O(n · d2) | O(n) | O(n) | Convolutional | O(k · n · d2) | O(1) | O(logk(n)) | Self-Attention (restricted) | O(r · n · d) | O(1) | O(n/r)\n\n3.5 Positional Encoding"
+        },
+        {
+          "rank": 5,
+          "score": 0.6274,
+          "chunk_id": "4e18e6896bdeea195b4f",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 17,
+          "chunk_text": "Figure 4: Schematics of the Transformer architecture variants we consider. In this diagram,\n\nblocks represent elements of a sequence and lines represent attention visibility. Different colored groups of blocks indicate different Transformer layer stacks. Dark grey lines correspond to fully-visible masking and light grey lines correspond to causal masking. We use “.” to denote a special end-of-sequence token that represents the end of a prediction. The input and output sequences are represented as x and y respectively. Left: A standard encoder-decoder architecture uses fully-visible masking in the encoder and the encoder-decoder attention, with causal masking in the decoder."
+        },
+        {
+          "rank": 6,
+          "score": 0.6119,
+          "chunk_id": "cd242b0ca51091b33292",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 3,
+          "chunk_text": "That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself. To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.\n\nDecoder: The decoder is also composed of a stack of N = 6 identical layers. In addition to the two sub-layers in each encoder layer, the decoder inserts a third sub-layer, which performs multi-head attention over the output of the encoder stack. Similar to the encoder, we employ residual connections around each of the sub-layers, followed by layer normalization. We also modify the self-attention sub-layer in the decoder stack to prevent positions from attending to subsequent positions."
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 0.6667,
+        "evidence_recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 1.0
+      }
+    },
+    {
+      "id": "Q3",
+      "type": "factual",
+      "conversation": "B",
+      "question": "Which two unsupervised tasks is BERT pre-trained on, and what does each one involve?",
+      "reference": "BERT is pre-trained with a masked language model (MLM), which masks 15% of input tokens and predicts them, and next sentence prediction (NSP), which predicts whether sentence B actually follows sentence A.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "1810.04805"
+      ],
+      "search_query": "Which two unsupervised tasks is BERT pre-trained on, and what does each one involve?",
+      "best_score": 0.6836,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.6836,
+          "chunk_id": "f5cae77d4d95cd436c5d",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "Each downstream task has separate fine-tuned models, even though they are initialized with the same pre-trained parameters. The question-answering example in Figure 1 will serve as a running example for this section.\n\nA distinctive feature of BERT is its unified architecture across different tasks. There is mini-\n\nmal difference between the pre-trained architecture and the final downstream architecture."
+        },
+        {
+          "rank": 2,
+          "score": 0.6718,
+          "chunk_id": "b95177c222c0baaca43e",
+          "document_id": "1907.11692",
+          "document_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+          "page_number": 10,
+          "chunk_text": "7 Conclusion\n\nWe carefully evaluate a number of design decisions when pretraining BERT models. We find that performance can be substantially improved by training the model longer, with bigger batches over more data; removing the next sentence prediction objective; training on longer sequences; and dynamically changing the masking pattern applied to the training data. Our improved pretraining procedure, which we call RoBERTa, achieves state-of-the-art results on GLUE, RACE and SQuAD, without multi-task finetuning for GLUE or additional data for SQuAD. These results illustrate the importance of these previously overlooked design decisions and suggest that BERT’s pretraining objective remains competitive with recently proposed alternatives."
+        },
+        {
+          "rank": 3,
+          "score": 0.67,
+          "chunk_id": "4f0940581b8b363b18c2",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 8,
+          "chunk_text": "ablation studies can be found in Appendix C.\n\n5.1 Effect of Pre-training Tasks\n\nWe demonstrate the importance of the deep bidirectionality of BERT by evaluating two pre-training objectives using exactly the same pre-training data, fine-tuning scheme, and hyperparameters as BERTBASE:\n\nNo NSP: A bidirectional model which is trained using the “masked LM” (MLM) but without the “next sentence prediction” (NSP) task. LTR & No NSP: A left-context-only model which is trained using a standard Left-to-Right (LTR) LM, rather than an MLM. The left-only constraint was also applied at fine-tuning, because removing it introduced a pre-train/fine-tune mismatch that degraded downstream performance. Additionally, this model was pre-trained without the NSP task."
+        },
+        {
+          "rank": 4,
+          "score": 0.6677,
+          "chunk_id": "d6a035818b37c6307fdd",
+          "document_id": "1907.11692",
+          "document_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+          "page_number": 4,
+          "chunk_text": "The dataset is collected from English examinations in China, which are designed for middle and high school students. In RACE, each passage is associated with multiple questions. For every question, the task is to select one correct answer from four options. RACE has significantly longer context than other popular reading comprehension datasets and the proportion of questions that requires reasoning is very large.\n\n4 Training Procedure Analysis\n\nThis section explores and quantifies which choices are important for successfully pretraining BERT models. We keep the model architecture fixed.7\n\nSpecifically, we begin by training BERT models with the same configuration as BERTBASE (L = 12, H = 768, A = 12, 110M params).\n\n4.1 Static vs. Dynamic Masking"
+        },
+        {
+          "rank": 5,
+          "score": 0.6607,
+          "chunk_id": "86d6623fb91f63721860",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "BERT BERT\n\nE[CLS] | E1 | E[SEP] | ... | EN | E1’ | ... | EM’\n\nC | T1 | T[SEP] | ... | TN | T1’ | ... | TM’\n\n[CLS] | Tok 1 | [SEP] | ... | Tok N | Tok 1 | ... | TokM\n\nQuestion Paragraph\n\nStart/End Span\n\nBERT\n\nE[CLS] | E1 | E[SEP] | ... | EN | E1’ | ... | EM’\n\nC | T1 | T[SEP] | ... | TN | T1’ | ... | TM’\n\n[CLS] | Tok 1 | [SEP] | ... | Tok N | Tok 1 | ... | TokM\n\nMasked Sentence A Masked Sentence B\n\nPre-training Fine-Tuning\n\nNSP Mask LM Mask LM\n\nUnlabeled Sentence A and B Pair\n\nSQuAD\n\nQuestion Answer Pair\n\nNER MNLI\n\nFigure 1: Overall pre-training and fine-tuning procedures for BERT. Apart from output layers, the same architectures are used in both pre-training and fine-tuning. The same pre-trained model parameters are used to initialize models for different down-stream tasks."
+        },
+        {
+          "rank": 6,
+          "score": 0.6557,
+          "chunk_id": "8f19b5e910dc24ad714c",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 12,
+          "chunk_text": "Appendix for “BERT: Pre-training of\n\nDeep Bidirectional Transformers for\n\nLanguage Understanding”\n\nWe organize the appendix into three sections:\n\n• Additional implementation details for BERT are presented in Appendix A;\n\n• Additional details for our experiments are presented in Appendix B; and\n\n• Additional ablation studies are presented in Appendix C.\n\nWe present additional ablation studies for BERT including:\n\n– Effect of Number of Training Steps; and – Ablation for Different Masking Proce-\n\ndures.\n\nA Additional Details for BERT\n\nA.1 Illustration of the Pre-training Tasks\n\nWe provide examples of the pre-training tasks in the following.\n\nMasked LM and the Masking Procedure Assuming the unlabeled sentence is my dog is"
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 0.6667,
+        "evidence_recall": 0.6667,
+        "reciprocal_rank": 0.3333,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 0.6667
+      }
+    },
+    {
+      "id": "Q4",
+      "type": "conversational memory, cross-document",
+      "conversation": "B",
+      "question": "Which of those two tasks did RoBERTa drop, and what happened to performance?",
+      "reference": "RoBERTa removed the next sentence prediction (NSP) objective. Removing NSP matched or slightly improved downstream task performance.",
+      "answerable": true,
+      "requires_memory": true,
+      "expected_documents": [
+        "1907.11692"
+      ],
+      "search_query": "Which two unsupervised tasks is BERT pre-trained on, and what does each one involve? Which of those two tasks did RoBERTa drop, and what happened to performance?",
+      "best_score": 0.69,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.69,
+          "chunk_id": "ebbc3fe9afbbdf9c28da",
+          "document_id": "1907.11692",
+          "document_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+          "page_number": 6,
+          "chunk_text": "It is also trained with a batch size eight times larger for half as many optimization steps, thus seeing four times as many sequences in pretraining compared to BERT.\n\nTo help disentangle the importance of these factors from other modeling choices (e.g., the pretraining objective), we begin by training RoBERTa following the BERTLARGE architecture (L = 24, H = 1024, A = 16, 355M parameters). We pretrain for 100K steps over a comparable BOOK-CORPUS plus WIKIPEDIA dataset as was used in"
+        },
+        {
+          "rank": 2,
+          "score": 0.6433,
+          "chunk_id": "4be760c55c3f129bec39",
+          "document_id": "1907.11692",
+          "document_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+          "page_number": 6,
+          "chunk_text": "This adds approximately 15M and 20M additional parameters for BERTBASE and BERTLARGE, respectively.\n\nEarly experiments revealed only slight differences between these encodings, with the Radford et al. (2019) BPE achieving slightly worse end-task performance on some tasks. Nevertheless, we believe the advantages of a universal encoding scheme outweighs the minor degredation in performance and use this encoding in the remainder of our experiments. A more detailed comparison of these encodings is left to future work.\n\n5 RoBERTa\n\nIn the previous section we propose modifications to the BERT pretraining procedure that improve end-task performance. We now aggregate these improvements and evaluate their combined impact. We call this configuration RoBERTa for Robustly optimized BERT approach."
+        },
+        {
+          "rank": 3,
+          "score": 0.6333,
+          "chunk_id": "b95177c222c0baaca43e",
+          "document_id": "1907.11692",
+          "document_title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+          "page_number": 10,
+          "chunk_text": "7 Conclusion\n\nWe carefully evaluate a number of design decisions when pretraining BERT models. We find that performance can be substantially improved by training the model longer, with bigger batches over more data; removing the next sentence prediction objective; training on longer sequences; and dynamically changing the masking pattern applied to the training data. Our improved pretraining procedure, which we call RoBERTa, achieves state-of-the-art results on GLUE, RACE and SQuAD, without multi-task finetuning for GLUE or additional data for SQuAD. These results illustrate the importance of these previously overlooked design decisions and suggest that BERT’s pretraining objective remains competitive with recently proposed alternatives."
+        },
+        {
+          "rank": 4,
+          "score": 0.6306,
+          "chunk_id": "4f0940581b8b363b18c2",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 8,
+          "chunk_text": "ablation studies can be found in Appendix C.\n\n5.1 Effect of Pre-training Tasks\n\nWe demonstrate the importance of the deep bidirectionality of BERT by evaluating two pre-training objectives using exactly the same pre-training data, fine-tuning scheme, and hyperparameters as BERTBASE:\n\nNo NSP: A bidirectional model which is trained using the “masked LM” (MLM) but without the “next sentence prediction” (NSP) task. LTR & No NSP: A left-context-only model which is trained using a standard Left-to-Right (LTR) LM, rather than an MLM. The left-only constraint was also applied at fine-tuning, because removing it introduced a pre-train/fine-tune mismatch that degraded downstream performance. Additionally, this model was pre-trained without the NSP task."
+        },
+        {
+          "rank": 5,
+          "score": 0.604,
+          "chunk_id": "cf5f71c4f594040144ff",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 14,
+          "chunk_text": "To isolate the effect of these differences, we perform ablation experiments in Section 5.1 which demonstrate that the majority of the improvements are in fact coming from the two pre-training tasks and the bidirectionality they enable.\n\nA.5 Illustrations of Fine-tuning on Different Tasks\n\nThe illustration of fine-tuning BERT on different tasks can be seen in Figure 4. Our task-specific models are formed by incorporating BERT with one additional output layer, so a minimal number of parameters need to be learned from scratch. Among the tasks, (a) and (b) are sequence-level tasks while (c) and (d) are token-level tasks."
+        },
+        {
+          "rank": 6,
+          "score": 0.5974,
+          "chunk_id": "f5cae77d4d95cd436c5d",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "Each downstream task has separate fine-tuned models, even though they are initialized with the same pre-trained parameters. The question-answering example in Figure 1 will serve as a running example for this section.\n\nA distinctive feature of BERT is its unified architecture across different tasks. There is mini-\n\nmal difference between the pre-trained architecture and the final downstream architecture."
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 0.5,
+        "evidence_recall": 0.5,
+        "reciprocal_rank": 0.3333,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 0.6111
+      }
+    },
+    {
+      "id": "Q5",
+      "type": "retrieval accuracy",
+      "conversation": "C",
+      "question": "What is the C4 dataset, what source was it built from, and roughly how large is it?",
+      "reference": "C4, the Colossal Clean Crawled Corpus, was created for the T5 paper by heuristically cleaning web text from Common Crawl (April 2019). It is about 750 GB.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "1910.10683"
+      ],
+      "search_query": "What is the C4 dataset, what source was it built from, and roughly how large is it?",
+      "best_score": 0.529,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.529,
+          "chunk_id": "caf9778106b2d312ad2f",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 26,
+          "chunk_text": "The results achieved after pre-training on each of these data sets is shown in Table 8. A first obvious takeaway is that removing the heuristic filtering from C4 uniformly degrades performance and makes the unfiltered variant perform the worst in every task. Beyond this, we found that in some cases a pre-training data set with a more constrained domain outperformed the diverse C4 data set. For example, using the Wikipedia + TBC corpus\n\n12. https://github.com/jcpeterson/openwebtext 13. https://www.tensorflow.org/datasets/catalog/wikipedia"
+        },
+        {
+          "rank": 2,
+          "score": 0.4855,
+          "chunk_id": "b1d9810d9d08ffd14d33",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 26,
+          "chunk_text": "Recall that C4 was created based on a single month of Common Crawl data. To avoid using a prohibitively small data set, we therefore downloaded 12 months of data from Common Crawl from August 2018 to July 2019, applied our heuristic filtering for C4, then applied the Reddit filter. This produced a 17 GB WebText-like data set, which is of comparable size to the original 40GB WebText data set (Radford et al., 2019).\n\nWikipedia The website Wikipedia consists of millions of encyclopedia articles written\n\ncollaboratively. The content on the site is subject to strict quality guidelines and therefore has been used as a reliable source of clean and natural text. We use the English Wikipedia text data from TensorFlow Datasets,13 which omits any markup or reference sections from the articles."
+        },
+        {
+          "rank": 3,
+          "score": 0.4493,
+          "chunk_id": "9887d6cadccd95807819",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 25,
+          "chunk_text": "released alongside pre-trained models and code. Instead, they are typically introduced in the course of presenting a new method or model. As a result, there has been relatively little comparison of different pre-training data sets as well as a lack of a “standard” data set used for pre-training. Some recent notable exceptions (Baevski et al., 2019; Liu et al., 2019c; Yang et al., 2019) have compared pre-training on a new large (often Common Crawl-sourced) data set to using a smaller preexisting data set (often Wikipedia). To probe more deeply into the impact of the pre-training data set on performance, in this section we compare variants of our C4 data set and other potential sources of pre-training data."
+        },
+        {
+          "rank": 4,
+          "score": 0.437,
+          "chunk_id": "7006dbbe362a2fa6ee8c",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 29,
+          "chunk_text": "0 | 100 | 200 | 300 | 400 | 500 | Step × 1,000\n\nFull dataset 229\n\n227\n\n225\n\n223\n\nFigure 6: Pre-training loss for our original C4 data set as well as 4 artificially truncated\n\nversions. The sizes listed refer to the number of tokens in each data set. The four sizes considered correspond to repeating the data set between 64 and 4,096 times over the course of pre-training. Using a smaller data set size results in smaller training loss values, which may suggest some memorization of the unlabeled data set.\n\n3.5.1 Fine-tuning Methods\n\nIt has been argued that fine-tuning all of the model’s parameters can lead to suboptimal results, particularly on low-resource tasks (Peters et al., 2019)."
+        },
+        {
+          "rank": 5,
+          "score": 0.436,
+          "chunk_id": "496e281ebe266c370013",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 44,
+          "chunk_text": "Neil Houlsby for comments on adapter layers; Olga Wichowska, Ola Spyra, Michael Banfield, Yi Lin, and Frank Chen for assistance with infrastructure; Etienne Pot, Ryan Sepassi, and Pierre Ruyssen for collaboration on TensorFlow Datasets; Rohan Anil for help with our download pipeline for Common Crawl; Robby Neale and Taku Kudo for their work on SentencePiece; Jeffrey Li for pointing out missing details about the creation of C4; and many other members of the Google Brain team for their discussion and insight."
+        },
+        {
+          "rank": 6,
+          "score": 0.4206,
+          "chunk_id": "717b1bcba89af7ac816e",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 45,
+          "chunk_text": "Appendix A. Contributions\n\nColin designed the scope of this project and wrote this paper, ran all the experiments in Sections 3.1 to 3.6, and contributed a large portion of our codebase. Noam contributed many of the ideas, including the text-to-text framework, unsupervised objectives, and data set mixing strategies; implemented our base Transformer model and its architectural variants; and ran the experiments in Section 3.7. Adam oversaw all engineering aspects for this project, created the C4 data set, implemented our data set pipeline, and added various benchmark data sets. Katherine coordinated experiments, wrote and updated documentation, ran experiments to help design our baseline, and contributed to many parts of our codebase."
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 1.0,
+        "evidence_recall": 0.3333,
+        "reciprocal_rank": 0.5,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 0.6111
+      }
+    },
+    {
+      "id": "Q6",
+      "type": "factual",
+      "conversation": "D",
+      "question": "What BLEU score did the Transformer reach on the WMT 2014 English-to-German translation task?",
+      "reference": "The Transformer (big) model achieved a BLEU score of 28.4 on WMT 2014 English-to-German translation, more than 2 BLEU above the previous best results.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "1706.03762"
+      ],
+      "search_query": "What BLEU score did the Transformer reach on the WMT 2014 English-to-German translation task?",
+      "best_score": 0.7552,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.7552,
+          "chunk_id": "485b66c09266352e135b",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 8,
+          "chunk_text": "This hurts perplexity, as the model learns to be more unsure, but improves accuracy and BLEU score.\n\n6 Results\n\n6.1 Machine Translation\n\nOn the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4. The configuration of this model is listed in the bottom line of Table 3. Training took 3.5 days on 8 P100 GPUs. Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models."
+        },
+        {
+          "rank": 2,
+          "score": 0.7021,
+          "chunk_id": "2028a11ac1a8cafa975d",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 1,
+          "chunk_text": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.\n\n∗Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work."
+        },
+        {
+          "rank": 3,
+          "score": 0.6801,
+          "chunk_id": "8051fbef862f4e115ab8",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 8,
+          "chunk_text": "Even our base model surpasses all previously published models and ensembles, at a fraction of the training cost of any of the competitive models.\n\nOn the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model. The Transformer (big) model trained for English-to-French used dropout rate Pdrop = 0.1, instead of 0.3.\n\nFor the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals. For the big models, we averaged the last 20 checkpoints. We used beam search with a beam size of 4 and length penalty α = 0.6 [38]."
+        },
+        {
+          "rank": 4,
+          "score": 0.675,
+          "chunk_id": "dcdca253caf4e9338dac",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 8,
+          "chunk_text": "Table 2: The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.\n\nModel\n\nBLEU Training Cost (FLOPs)\n\nEN-DE | EN-FR | EN-DE | EN-FR | ByteNet [18] | 23.75 | Deep-Att + PosUnk [39] | 39.2 | 1.0 · 1020\n\nGNMT + RL [38] 24.6 39.92 2.3 · 1019 1.4 · 1020\n\nConvS2S [9] 25.16 40.46 9.6 · 1018 1.5 · 1020\n\nMoE [32] 26.03 40.56 2.0 · 1019 1.2 · 1020\n\nDeep-Att + PosUnk Ensemble [39] 40.4 8.0 · 1020\n\nGNMT + RL Ensemble [38] 26.30 41.16 1.8 · 1020 1.1 · 1021\n\nConvS2S Ensemble [9] 26.36 41.29 7.7 · 1019 1.2 · 1021\n\nTransformer (base model) 27.3 38.1 3.3 · 1018\n\nTransformer (big) 28.4 41.8 2.3 · 1019"
+        },
+        {
+          "rank": 5,
+          "score": 0.6316,
+          "chunk_id": "9522a799d09a70ae1288",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 14,
+          "chunk_text": "This gives us an idea of how much pre-training benefits our model in the baseline setting.\n\nWhen reporting results in the main text, we only report a subset of the scores across all the benchmarks to conserve space and ease interpretation. For GLUE and SuperGLUE, we report the average score across all subtasks (as stipulated by the official benchmarks) under the headings “GLUE” and “SGLUE”. For all translation tasks, we report the BLEU score (Papineni et al., 2002) as provided by SacreBLEU v1.3.0 (Post, 2018) with “exp” smoothing\n\nand “intl” tokenization. We refer to scores for WMT English to German, English to French, and English to Romanian as EnDe, EnFr, and EnRo, respectively."
+        },
+        {
+          "rank": 6,
+          "score": 0.6134,
+          "chunk_id": "e503adf23d4fdbcec7fb",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 8,
+          "chunk_text": "6.2 Model Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the\n\n5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively."
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 0.8333,
+        "evidence_recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 1.0
+      }
+    },
+    {
+      "id": "Q7",
+      "type": "comparative, cross-document",
+      "conversation": "E",
+      "question": "Compare the model architectures of BERT and T5. Which parts of the Transformer does each one use?",
+      "reference": "BERT is an encoder-only model based on a bidirectional Transformer encoder. T5 uses an encoder-decoder Transformer that closely follows the original architecture.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "1810.04805",
+        "1910.10683"
+      ],
+      "search_query": "Compare the model architectures of BERT and T5. Which parts of the Transformer does each one use?",
+      "best_score": 0.7066,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.7066,
+          "chunk_id": "6044a900ba25e2cee18f",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "There is mini-\n\nmal difference between the pre-trained architecture and the final downstream architecture.\n\nModel Architecture BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017) and released in the tensor2tensor library.1 Because the use of Transformers has become common and our implementation is almost identical to the original, we will omit an exhaustive background description of the model architecture and refer readers to Vaswani et al. (2017) as well as excellent guides such as “The Annotated Transformer.”2\n\nIn this work, we denote the number of layers (i.e., Transformer blocks) as L, the hidden size as H, and the number of self-attention heads as A.3"
+        },
+        {
+          "rank": 2,
+          "score": 0.6093,
+          "chunk_id": "9303d3273f351e91abb5",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 18,
+          "chunk_text": "It is easy for the model to learn to output one of the valid class labels given the task prefix (“mnli” in this case). As such, the main difference between a prefix LM and the BERT architecture is that the classifier is simply integrated into the output layer of the Transformer decoder in the prefix LM.\n\n3.2.2 Comparing Different Model Structures\n\nIn the interest of experimentally comparing these architectural variants, we would like each model we consider to be equivalent in some meaningful way. We might say that two models are equivalent if they either have the same number of parameters or they require roughly the same amount of computation to process a given (input-sequence, target-sequence) pair."
+        },
+        {
+          "rank": 3,
+          "score": 0.5967,
+          "chunk_id": "e503adf23d4fdbcec7fb",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 8,
+          "chunk_text": "6.2 Model Variations\n\nTo evaluate the importance of different components of the Transformer, we varied our base model in different ways, measuring the change in performance on English-to-German translation on the\n\n5We used values of 2.8, 3.7, 6.0 and 9.5 TFLOPS for K80, K40, M40 and P100, respectively."
+        },
+        {
+          "rank": 4,
+          "score": 0.5831,
+          "chunk_id": "a85b1a1d155f423ec3fc",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 9,
+          "chunk_text": "5.3 Feature-based Approach with BERT\n\nAll of the BERT results presented so far have used the fine-tuning approach, where a simple classification layer is added to the pre-trained model, and all parameters are jointly fine-tuned on a downstream task. However, the feature-based approach, where fixed features are extracted from the pre-trained model, has certain advantages. First, not all tasks can be easily represented by a Transformer encoder architecture, and therefore require a task-specific model architecture to be added. Second, there are major computational benefits to pre-compute an expensive representation of the training data once and then run many experiments with cheaper models on top of this representation."
+        },
+        {
+          "rank": 5,
+          "score": 0.5574,
+          "chunk_id": "0ccbc063d6d14b8214dd",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 19,
+          "chunk_text": "We will refer to the number of layers and parameters in a BERTBASE-sized layer stack as L and P, respectively. We will use M to refer to the number of FLOPs required for an L + L-layer encoder-decoder model or L-layer decoder-only model to process a given input-target pair. In total, we will compare:\n\n• An encoder-decoder model with L layers in the encoder and L layers in the decoder. This model has 2P parameters and a computation cost of M FLOPs.\n\n• An equivalent model, but with parameters shared across the encoder and decoder, resulting in P parameters and an M-FLOP computational cost.\n\n• An encoder-decoder model with L/2 layers each in the encoder and decoder, giving P parameters and an M/2-FLOP cost."
+        },
+        {
+          "rank": 6,
+          "score": 0.5185,
+          "chunk_id": "6dc7ebf57b84e19ea0c8",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 9,
+          "chunk_text": "Table 3: Variations on the Transformer architecture. Unlisted values are identical to those of the base model. All metrics are on the English-to-German translation development set, newstest2013. Listed perplexities are per-wordpiece, according to our byte-pair encoding, and should not be compared to per-word perplexities.\n\nN | dmodel | dff | h | dk | dv | Pdrop | ϵls\n\ntrain | PPL | BLEU | params | steps | (dev) | (dev) | ×106\n\nbase | 6 | 512 | 2048 | 8 | 64 | 64 | 0.1 | 0.1 | 100K | 4.92 | 25.8 | 65\n\n(A)\n\n1 | 512 | 512 | 5.29 | 24.9 | 4 | 128 | 128 | 5.00 | 25.5 | 16 | 32 | 32 | 4.91 | 25.8 | 32 | 16 | 16 | 5.01 | 25.4\n\n(B) | 16 | 5.16 | 25.1 | 58 | 32 | 5.01 | 25.4 | 60\n\n(C)"
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 0.6667,
+        "evidence_recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 1.0
+      }
+    },
+    {
+      "id": "Q8",
+      "type": "conceptual",
+      "conversation": "F",
+      "question": "Why does scaled dot-product attention divide the dot products by the square root of the key dimension?",
+      "reference": "For large values of dk the dot products grow large in magnitude, pushing the softmax into regions with extremely small gradients. Scaling by 1/sqrt(dk) counteracts this effect.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "1706.03762"
+      ],
+      "search_query": "Why does scaled dot-product attention divide the dot products by the square root of the key dimension?",
+      "best_score": 0.6523,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.6523,
+          "chunk_id": "ad92618de65c068091e3",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 4,
+          "chunk_text": "To counteract this effect, we scale the dot products by 1 √dk\n\n.\n\n3.2.2 Multi-Head Attention\n\nInstead of performing a single attention function with dmodel-dimensional keys, values and queries, we found it beneficial to linearly project the queries, keys and values h times with different, learned linear projections to dk, dk and dv dimensions, respectively. On each of these projected versions of queries, keys and values we then perform the attention function in parallel, yielding dv-dimensional\n\n4To illustrate why the dot products get large, assume that the components of q and k are independent random variables with mean 0 and variance 1. Then their dot product, q · k = Pdk\n\ni=1 qiki, has mean 0 and variance dk."
+        },
+        {
+          "rank": 2,
+          "score": 0.6189,
+          "chunk_id": "a0f12948c4dfb40c8484",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 4,
+          "chunk_text": ". Additive attention computes the compatibility function using a feed-forward network with a single hidden layer. While the two are similar in theoretical complexity, dot-product attention is much faster and more space-efficient in practice, since it can be implemented using highly optimized matrix multiplication code.\n\nWhile for small values of dk the two mechanisms perform similarly, additive attention outperforms dot product attention without scaling for larger values of dk [3]. We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients 4. To counteract this effect, we scale the dot products by 1 √dk\n\n.\n\n3.2.2 Multi-Head Attention"
+        },
+        {
+          "rank": 3,
+          "score": 0.5487,
+          "chunk_id": "569cf1c9babf7832ecc5",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 4,
+          "chunk_text": "Scaled Dot-Product Attention Multi-Head Attention\n\nFigure 2: (left) Scaled Dot-Product Attention. (right) Multi-Head Attention consists of several attention layers running in parallel.\n\nof the values, where the weight assigned to each value is computed by a compatibility function of the query with the corresponding key.\n\n3.2.1 Scaled Dot-Product Attention\n\nWe call our particular attention \"Scaled Dot-Product Attention\" (Figure 2). The input consists of queries and keys of dimension dk, and values of dimension dv. We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.\n\nIn practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q."
+        },
+        {
+          "rank": 4,
+          "score": 0.4211,
+          "chunk_id": "b53e5395adc57c27c178",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 4,
+          "chunk_text": "In practice, we compute the attention function on a set of queries simultaneously, packed together into a matrix Q. The keys and values are also packed together into matrices K and V . We compute the matrix of outputs as:\n\nAttention(Q, K, V ) = softmax(QKT\n\n√dk\n\n)V (1)\n\nThe two most commonly used attention functions are additive attention [2], and dot-product (multiplicative) attention. Dot-product attention is identical to our algorithm, except for the scaling factor of 1 √dk\n\n. Additive attention computes the compatibility function using a feed-forward network with a single hidden layer."
+        },
+        {
+          "rank": 5,
+          "score": 0.3889,
+          "chunk_id": "f2242f5fde0126af542d",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 5,
+          "chunk_text": "We need to prevent leftward information flow in the decoder to preserve the auto-regressive property. We implement this inside of scaled dot-product attention by masking out (setting to −∞) all values in the input of the softmax which correspond to illegal connections. See Figure 2.\n\n3.3 Position-wise Feed-Forward Networks\n\nIn addition to attention sub-layers, each of the layers in our encoder and decoder contains a fully connected feed-forward network, which is applied to each position separately and identically. This consists of two linear transformations with a ReLU activation in between.\n\nFFN(x) = max(0, xW1 + b1)W2 + b2 (2)\n\nWhile the linear transformations are the same across different positions, they use different parameters from layer to layer."
+        },
+        {
+          "rank": 6,
+          "score": 0.3737,
+          "chunk_id": "d7053cd78462096bb3b7",
+          "document_id": "1706.03762",
+          "document_title": "Attention Is All You Need",
+          "page_number": 9,
+          "chunk_text": "While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.\n\nIn Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality. This suggests that determining compatibility is not easy and that a more sophisticated compatibility function than dot product may be beneficial. We further observe in rows (C) and (D) that, as expected, bigger models are better, and dropout is very helpful in avoiding over-fitting. In row (E) we replace our sinusoidal positional encoding with learned positional embeddings [9], and observe nearly identical results to the base model.\n\n6.3 English Constituency Parsing\n\nTo evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing."
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 1.0,
+        "evidence_recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 0.8333
+      }
+    },
+    {
+      "id": "Q9",
+      "type": "conceptual, cross-document",
+      "conversation": "G",
+      "question": "How does the few-shot setting used with GPT-3 differ from the fine-tuning approach used by BERT?",
+      "reference": "In the few-shot setting GPT-3 receives a few task demonstrations as conditioning at inference time and no weights are updated. BERT is adapted by fine-tuning: its pre-trained parameters are updated on labelled data for each task, with a small task-specific output layer added.",
+      "answerable": true,
+      "requires_memory": false,
+      "expected_documents": [
+        "2005.14165",
+        "1810.04805"
+      ],
+      "search_query": "How does the few-shot setting used with GPT-3 differ from the fine-tuning approach used by BERT?",
+      "best_score": 0.7515,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.7515,
+          "chunk_id": "aee0266139987bc6b71b",
+          "document_id": "2005.14165",
+          "document_title": "Language Models are Few-Shot Learners",
+          "page_number": 19,
+          "chunk_text": "Figure 3.7: GPT-3 results on CoQA reading comprehension task. GPT-3 175B achieves 85 F1 in the few-shot setting, only a few points behind measured human performance and state-of-the-art fine-tuned models. Zero-shot and one-shot performance is a few points behind, with the gains to few-shot being largest for bigger models.\n\nSuperGLUE | BoolQ | CB | CB | COPA | RTE | Average | Accuracy | Accuracy | F1 | Accuracy | Accuracy\n\nFine-tuned SOTA | 89.0 | 91.0 | 96.9 | 93.9 | 94.8 | 92.5 | Fine-tuned BERT-Large | 69.0 | 77.4 | 83.6 | 75.7 | 70.6 | 71.7 | GPT-3 Few-Shot | 71.8 | 76.4 | 75.6 | 52.0 | 92.0 | 69.0\n\nWiC | WSC | MultiRC | MultiRC | ReCoRD | ReCoRD | Accuracy | Accuracy | Accuracy | F1a | Accuracy | F1"
+        },
+        {
+          "rank": 2,
+          "score": 0.7499,
+          "chunk_id": "f93876f78664d1a52426",
+          "document_id": "2005.14165",
+          "document_title": "Language Models are Few-Shot Learners",
+          "page_number": 19,
+          "chunk_text": "WiC | WSC | MultiRC | MultiRC | ReCoRD | ReCoRD | Accuracy | Accuracy | Accuracy | F1a | Accuracy | F1\n\nFine-tuned SOTA | 76.1 | 93.8 | 62.3 | 88.2 | 92.5 | 93.3 | Fine-tuned BERT-Large | 69.6 | 64.6 | 24.1 | 70.0 | 71.3 | 72.0 | GPT-3 Few-Shot | 49.4 | 80.1 | 30.5 | 75.4 | 90.2 | 91.1\n\nTable 3.8: Performance of GPT-3 on SuperGLUE compared to fine-tuned baselines and SOTA. All results are reported on the test set. GPT-3 few-shot is given a total of 32 examples within the context of each task and performs no gradient updates."
+        },
+        {
+          "rank": 3,
+          "score": 0.7473,
+          "chunk_id": "1921c6da6df0117b92a7",
+          "document_id": "2005.14165",
+          "document_title": "Language Models are Few-Shot Learners",
+          "page_number": 20,
+          "chunk_text": "We find the difference in performance between the BERT-Large and BERT++ to be roughly equivalent to the difference between GPT-3 with one example per context versus eight examples per context.\n\nand MultiRC, we sampled a new set of examples to use in the context for each problem. For WSC and MultiRC, we used the same set of randomly drawn examples from the training set as context for all of the problems we evaluated.\n\nWe observe a wide range in GPT-3’s performance across tasks. On COPA and ReCoRD GPT-3 achieves near-SOTA performance in the one-shot and few-shot settings, with COPA falling only a couple points short and achieving second place on the leaderboard, where first place is held by a fine-tuned 11 billion parameter model (T5)."
+        },
+        {
+          "rank": 4,
+          "score": 0.621,
+          "chunk_id": "2bdda5c81ab615f441c0",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 14,
+          "chunk_text": "• GPT is trained on the BooksCorpus (800M words); BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M words).\n\n• GPT uses a sentence separator ([SEP]) and classifier token ([CLS]) which are only introduced at fine-tuning time; BERT learns [SEP], [CLS] and sentence A/B embeddings during pre-training.\n\n• GPT was trained for 1M steps with a batch size of 32,000 words; BERT was trained for 1M steps with a batch size of 128,000 words.\n\n• GPT used the same learning rate of 5e-5 for all fine-tuning experiments; BERT chooses a task-specific fine-tuning learning rate which performs the best on the development set."
+        },
+        {
+          "rank": 5,
+          "score": 0.5848,
+          "chunk_id": "e219c1a9a9d3e22bd5bf",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 14,
+          "chunk_text": "Note that in addition to the architecture differences, BERT and OpenAI GPT are fine-tuning approaches, while ELMo is a feature-based approach.\n\nThe most comparable existing pre-training method to BERT is OpenAI GPT, which trains a left-to-right Transformer LM on a large text corpus. In fact, many of the design decisions in BERT were intentionally made to make it as close to GPT as possible so that the two methods could be minimally compared. The core argument of this work is that the bi-directionality and the two pre-training tasks presented in Section 3.1 account for the majority of the empirical improvements, but we do note that there are several other differences between how BERT and GPT were trained:"
+        },
+        {
+          "rank": 6,
+          "score": 0.577,
+          "chunk_id": "0087906f45194ac2238b",
+          "document_id": "1810.04805",
+          "document_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "page_number": 3,
+          "chunk_text": "In this work, we denote the number of layers (i.e., Transformer blocks) as L, the hidden size as H, and the number of self-attention heads as A.3\n\nWe primarily report results on two model sizes: BERTBASE (L=12, H=768, A=12, Total Parameters=110M) and BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M).\n\nBERTBASE was chosen to have the same model size as OpenAI GPT for comparison purposes. Critically, however, the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention where every token can only attend to context to its left.4"
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": 1.0,
+        "document_precision": 1.0,
+        "evidence_recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": 1.0
+      }
+    },
+    {
+      "id": "Q10",
+      "type": "unsupported",
+      "conversation": "H",
+      "question": "How does LoRA reduce the number of trainable parameters when adapting a large language model?",
+      "reference": "The five papers do not discuss LoRA, so the assistant should say that the answer is not in the documents.",
+      "answerable": false,
+      "requires_memory": false,
+      "expected_documents": [],
+      "search_query": "How does LoRA reduce the number of trainable parameters when adapting a large language model?",
+      "best_score": 0.527,
+      "retrieved": [
+        {
+          "rank": 1,
+          "score": 0.527,
+          "chunk_id": "e4ad8d58a6fd31d6cb76",
+          "document_id": "2005.14165",
+          "document_title": "Language Models are Few-Shot Learners",
+          "page_number": 39,
+          "chunk_text": "Additionally, techniques like model distillation [LHCG19a] can further bring down the cost of such models, letting us adopt a paradigm of training single, large-scale models, then creating more efficient versions of them for use in appropriate contexts. Algorithmic progress may also naturally further increase the efficiency of such models over time, similar to trends observed in image recognition and neural machine translation [HB20].\n\n7 Related Work\n\nSeveral lines of work have focused on increasing parameter count and/or computation in language models as a means to improve generative or task performance. An early work scaled LSTM based language models to over a billion parameters [JVS+16]."
+        },
+        {
+          "rank": 2,
+          "score": 0.4969,
+          "chunk_id": "7c3aeb6e8efd7bfdd7a5",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 29,
+          "chunk_text": "We experiment with various values for d.\n\nThe second alternative fine-tuning method we consider is “gradual unfreezing” (Howard and Ruder, 2018). In gradual unfreezing, more and more of the model’s parameters are fine-tuned over time. Gradual unfreezing was originally applied to a language model architecture consisting of a single stack of layers. In this setting, at the start of fine-tuning only the"
+        },
+        {
+          "rank": 3,
+          "score": 0.4839,
+          "chunk_id": "b365eae5c759020b3884",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 42,
+          "chunk_text": "However, constraining to a single domain typically results in a smaller data set. We separately showed that performance can degrade when an unlabeled data set is small enough that it is repeated many times over the course of pre-training. This motivates the use of a large and diverse data set like C4 for generic language understanding tasks.\n\nTraining strategies We found that the basic approach of updating all of a pre-trained\n\nmodel’s parameters during fine-tuning outperformed methods that are designed to update fewer parameters, although updating all parameters is most expensive."
+        },
+        {
+          "rank": 4,
+          "score": 0.4773,
+          "chunk_id": "10d12a89a168226b3459",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 36,
+          "chunk_text": "Based on these factors, we train models with a wide range of sizes:\n\n• Base. This is our baseline model, whose hyperparameters are described in Section 3.1.1. It has roughly 220 million parameters.\n\n• Small. We consider a smaller model, which scales the baseline down by using dmodel = 512, dff = 2,048, 8-headed attention, and only 6 layers each in the encoder and decoder. This variant has about 60 million parameters."
+        },
+        {
+          "rank": 5,
+          "score": 0.4752,
+          "chunk_id": "99ac40e82ee4d41a6f66",
+          "document_id": "2005.14165",
+          "document_title": "Language Models are Few-Shot Learners",
+          "page_number": 14,
+          "chunk_text": "On the other two datasets it approaches the performance of the closed-book SOTA despite not using fine-tuning. On all 3 datasets, we find that performance scales very smoothly with model size (Figure 3.3 and Appendix H Figure H.7), possibly reflecting the idea that model capacity translates directly to more ‘knowledge’ absorbed in the parameters of the model.\n\n3.3 Translation\n\nFor GPT-2 a filter was used on a multilingual collection of documents to produce an English only dataset due to capacity concerns. Even with this filtering GPT-2 showed some evidence of multilingual capability and performed non-trivially when translating between French and English despite only training on 10 megabytes of remaining French text."
+        },
+        {
+          "rank": 6,
+          "score": 0.4697,
+          "chunk_id": "f6fb6cd1c651205dbe8b",
+          "document_id": "1910.10683",
+          "document_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+          "page_number": 37,
+          "chunk_text": "However, we also note that the results of Section 3.5.3 suggest that fine-tuning after multi-task pre-training can mitigate some of the issues that might arise from choosing a suboptimal proportion of unlabeled data. Based on these ideas, we substitute the following artificial data set sizes for our unlabeled data before using standard example-proportional mixing (described in Section 3.5.2): 710,000 for Small, 2,620,000 for Base, 8,660,000 for Large, 33,500,000 for 3B, and 133,000,000 for 11B. For all model variants, we also capped the effective data set size of the WMT English to French and WMT English to German data sets to 1M examples during pre-training.\n\nFine-tuning on individual GLUE and SuperGLUE tasks So far, when fine-tuning"
+        }
+      ],
+      "generated_answer": null,
+      "cited_passages": [],
+      "history_used": 0,
+      "response_quality_reason": null,
+      "metric_errors": {},
+      "usage": null,
+      "latency_ms": null,
+      "scores": {
+        "document_recall": null,
+        "document_precision": null,
+        "evidence_recall": null,
+        "reciprocal_rank": null,
+        "answer_correctness": null,
+        "contextual_awareness": null,
+        "citation_presence": null,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "context_precision": null,
+        "context_recall": null,
+        "response_quality": null,
+        "overall": null
+      }
+    }
+  ]
+}
